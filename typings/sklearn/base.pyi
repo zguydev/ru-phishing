@@ -1,0 +1,9 @@
+from typing import Protocol
+
+class Cloneable(Protocol):
+    def get_params(self, deep: bool = ...) -> dict[str, object]: ...
+
+class BaseEstimator:
+    def get_params(self, deep: bool = ...) -> dict[str, object]: ...
+
+def clone[T: Cloneable](estimator: T) -> T: ...
